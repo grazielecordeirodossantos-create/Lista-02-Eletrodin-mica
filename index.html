@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Corrente elétrica</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f6f7fb; padding:20px; }
+    .header { display:flex; align-items:center; gap:15px; margin-bottom:20px; }
+    .header img { height:50px; }
+    .header h1 { margin:0; font-size:22px; }
+
+    .progress-box { background:#fff; padding:12px; border-radius:10px; margin-bottom:25px; box-shadow:0 4px 10px rgba(0,0,0,0.05); }
+    .progress-bar { height:10px; background:#e0e0e0; border-radius:10px; overflow:hidden; margin-top:8px; }
+    .progress-fill { height:100%; width:0%; background:#6c5ce7; transition:0.3s; }
+
+    .questao { background:#fff; border-radius:12px; padding:20px; margin-bottom:20px; box-shadow:0 4px 10px rgba(0,0,0,0.05); }
+    .topo-questao { display:flex; justify-content:space-between; align-items:center; }
+    .numero { font-weight:bold; }
+
+    .dificuldade { padding:4px 10px; border-radius:20px; font-size:12px; font-weight:bold; color:#fff; }
+    .facil { background:#2ecc71; }
+    .medio { background:#f39c12; }
+    .dificil { background:#e74c3c; }
+
+    .fonte { font-size:12px; color:#555; margin:6px 0 12px 0; }
+
+    .alternativas label { display:block; background:#f1f3f8; padding:10px; border-radius:8px; margin-bottom:8px; cursor:pointer; transition: background-color 0.3s ease;}
+    .alternativas label:hover { background-color: #dfe6e9; }
+
+    .acoes { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    .acoes button, .acoes select { padding:6px 10px; border:none; border-radius:6px; font-size:12px; cursor:pointer; }
+    .acerto { background:#55efc4; }
+    .erro { background:#ff7675; color:#fff; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  
+  <button onclick="window.location.href='https://sites.google.com/view/listasdequestes/listas-de-matem%C3%A1tica';" 
+          style="margin-bottom: 20px; padding: 8px 16px; font-size: 14px; cursor: pointer;">Voltar</button>
+
+<button id="btn-todas-questoes" 
+        style="background:#6c5ce7; color:#fff; border:none; padding:8px 16px; font-size:14px; cursor:pointer; margin-bottom:20px; margin-left:10px;">
+  Ver todas as questões
+</button>
+
+<div id="lista-questoes" style="display:none; margin-bottom:20px;">
+  <!-- Números das questões aparecerão aqui -->
+</div>
+
+  <div class="header">
+    <img src=https://res.cloudinary.com/demx2vuon/image/upload/v1767187421/Logomarca_zev7vf.png alt="GB Cursos" />
+    <h1>Lista 02 - Eletrodinâmica: Primeira Lei de Ohm e os três elementos do circuito</h1>
+  </div>
+
+  <div class="progress-box">
+    <strong>Progresso:</strong> <span id="contador">0</span>/30 concluídas
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  </div>
+  
+  <!-- Modal de finalização -->
+<div id="modal-final" style="
+  display: none; position: fixed; top:0; left:0; width: 100%; height: 100%; 
+  background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 9999;
+">
+  <div style="
+    background:#fff; padding: 25px 30px; border-radius: 12px; max-width: 400px; width: 90%;
+    text-align: center; box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  ">
+    <h2>Parabéns! Você concluiu a lista.</h2>
+    <p id="resultado-dificuldades" style="font-size: 16px; margin: 20px 0;"></p>
+    <button onclick="fecharModal()" style="
+      background:#6c5ce7; color:#fff; border:none; padding: 10px 20px; font-size: 14px;
+      cursor: pointer; border-radius: 6px;"
+    >Fechar</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 01 -->
+<div class="questao" data-id="1" id="questao-1">
+  <div class="topo-questao">
+    <div class="numero">Questão 01</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">UFMG 2016</div>
+  <p>
+    A lei de Ohm é uma das leis mais importantes a respeito da
+eletricidade. Formulada por Georg Simon Ohm, relaciona as
+três grandezas elétricas principais e demonstra como elas
+estão intrinsecamente ligadas. A lei estabelece uma relação
+entre essas três grandezas: corrente elétrica, tensão elétrica
+e resistência elétrica, cujas unidades de medida padrão são,
+respectivamente,
+
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q1" value="A">A) volts, ampère e ohms.</label>
+    <label><input type="radio" name="q1" value="B">B) ampère, volts e joules.</label>
+    <label><input type="radio" name="q1" value="C">C) ohms, ampère e volts.</label>
+    <label><input type="radio" name="q1" value="D">D) ampère, volts e ohms.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(1)">Concluí</button>
+    <button onclick="proximaQuestao(1)">Próxima questão</button>
+    <button onclick="questaoAnterior(1)">Questão anterior</button>
+    <button onclick="refazerQuestao(1)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 02 -->
+<div class="questao" data-id="2" id="questao-2" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 02</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">UNISC 2021</div>
+  <p>
+   Em um circuito elétrico, podem-se utilizar diferentes
+componentes elétricos ou eletrônicos, mas cada um tem
+características que devem ser consideradas para o modo
+correto de ligação. Cada um também tem uma função
+específica em um circuito.
+
+  </p>
+  <p>
+   Assinale a alternativa que apresenta o nome do dispositivo
+elétrico capaz de provocar a redução ou queda de potencial
+elétrico, sendo usado para controlar a passagem de corrente
+elétrica e que converte um tipo de energia em outro através
+do efeito Joule.
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q2" value="A">A) Gerador.</label>
+    <label><input type="radio" name="q2" value="B">B) Capacitor.</label>
+    <label><input type="radio" name="q2" value="C">C) Resistor.</label>
+    <label><input type="radio" name="q2" value="D">D) Indutor.</label>
+    <label><input type="radio" name="q2" value="E">E) Interruptor.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(2)">Concluí</button>
+    <button onclick="proximaQuestao(2)">Próxima questão</button>
+    <button onclick="questaoAnterior(2)">Questão anterior</button>
+    <button onclick="refazerQuestao(2)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 03 -->
+<div class="questao" data-id="3" id="questao-3" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 03</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">Ufpr</div>
+  <p>
+    A passagem da corrente elétrica pode produzir calor. Instalações elétricas mal feitas, uso de materiais de baixa qualidade ou desgaste de materiais antigos podem provocar curto-circuito. Para evitar-se riscos de incêndios, as instalações elétricas devem conter um dispositivo de segurança denominado:
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q3" value="A">A) fuzil</label>
+    <label><input type="radio" name="q3" value="B">B) resistor</label>
+    <label><input type="radio" name="q3" value="C">C) estabilizador de tensão</label>
+    <label><input type="radio" name="q3" value="D">D) disjuntor</label>
+    <label><input type="radio" name="q3" value="E">E) relógio de luz.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(3)">Concluí</button>
+    <button onclick="proximaQuestao(3)">Próxima questão</button>
+    <button onclick="questaoAnterior(3)">Questão anterior</button>
+    <button onclick="refazerQuestao(3)">Refazer</button>
+  </div>
+</div>
+
+
+
+<!-- QUESTÃO 04 -->
+<div class="questao" data-id="4" id="questao-4" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 04</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">FCC 2018</div>
+  <p>
+    A primeira lei de Ohm estabelece que, em um circuito, a corrente
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q4" value="A">A) é inversamente proporcional à tensão e inversamente proporcional à resistência.</label>
+    <label><input type="radio" name="q4" value="B">B) é inversamente proporcional à tensão e diretamente proporcional à resistência.</label>
+    <label><input type="radio" name="q4" value="C">C) é diretamente proporcional à tensão e diretamente proporcional à resistência.</label>
+    <label><input type="radio" name="q4" value="D">D) é diretamente proporcional à tensão e inversamente proporcional à resistência.</label>
+    <label><input type="radio" name="q4" value="E">E) não guarda relação de proporcionalidade com resistência e tensão.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(4)">Concluí</button>
+    <button onclick="proximaQuestao(4)">Próxima questão</button>
+    <button onclick="questaoAnterior(4)">Questão anterior</button>
+    <button onclick="refazerQuestao(4)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 05 -->
+<div class="questao" data-id="5" id="questao-5" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 05</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">PM-MG 2021</div>
+  <p>
+    Com relação à lei de Ohm e os princípios de resistência elétrica e análise de circuitos. Marque a alternativa CORRETA:
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q5" value="A">A) A resistência é a propriedade do material de se opor ou resistir ao movimento de elétrons. A unidade no sistema internacional da resistência é o ohm.</label>
+    <label><input type="radio" name="q5" value="B">B) Um “curto-circuito” é o oposto de um circuito aberto. Ele possui uma corrente nula sobre ele para qualquer tensão finita aplicada sobre ele.</label>
+    <label><input type="radio" name="q5" value="C">C) Nos metais e em alguns outros tipos de condutores a corrente é inversamente proporcional à tensão aplicada.</label>
+    <label><input type="radio" name="q5" value="D">D) Resistores em paralelo funcionam como “divisores de tensão”, ou seja a corrente elétrica permanece e a tensão é dividida pelos resistores.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(5)">Concluí</button>
+    <button onclick="proximaQuestao(5)">Próxima questão</button>
+    <button onclick="questaoAnterior(5)">Questão anterior</button>
+    <button onclick="refazerQuestao(5)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 06 -->
+<div class="questao" data-id="6" id="questao-6" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 06</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">Eear</div>
+  <p>
+    Sabendo que a diferença de potencial entre uma nuvem e a Terra, para que aconteça a descarga elétrica de um raio, é em torno de 3 · 108 V e que a corrente elétrica produzida neste caso é aproximadamente de 1 · 105 A, qual a resistência média do ar, em ohms (Ω)?
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q6" value="A">A) 1.000</label>
+    <label><input type="radio" name="q6" value="B">B) 2.000</label>
+    <label><input type="radio" name="q6" value="C">C) 3.000</label>
+    <label><input type="radio" name="q6" value="D">D) 4.000</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(6)">Concluí</button>
+    <button onclick="proximaQuestao(6)">Próxima questão</button>
+    <button onclick="questaoAnterior(6)">Questão anterior</button>
+    <button onclick="refazerQuestao(6)">Refazer</button>
+  </div>
+</div>
+
+
+
+<!-- QUESTÃO 07 -->
+<div class="questao" data-id="7" id="questao-7" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 07</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">FAMERP 2022</div>
+  <p>
+   Uma pessoa tocou os polos da bateria de um automóvel, que
+possui uma diferença de potencial de 12 V, com as duas
+mãos, uma em cada polo.
+Considerando que, nessa situação, a resistência elétrica
+entre as mãos da pessoa seja igual a 4,0 kΩ, a corrente
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q7" value="A">A) 4,5 mA.</label>
+    <label><input type="radio" name="q7" value="B">B) 6,0 mA.</label>
+    <label><input type="radio" name="q7" value="C">C) 1,5 mA.</label>
+    <label><input type="radio" name="q7" value="D">D) 3,0 mA.</label>
+    <label><input type="radio" name="q7" value="E">E) 1,0 mA.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(7)">Concluí</button>
+    <button onclick="proximaQuestao(7)">Próxima questão</button>
+    <button onclick="questaoAnterior(7)">Questão anterior</button>
+    <button onclick="refazerQuestao(7)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 08 -->
+<div class="questao" data-id="8" id="questao-8" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 08</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">Uece</div>
+  <p>
+   USB é a sigla para Universal Serial Bus. Esta sigla se tornou bastante conhecida com a popularização de telefones celulares. Trata-se de uma tecnologia para conexão de dispositivos como teclados, impressoras, carregadores de celular, dentre outros. Pode-se usar a porta USB de um computador também como uma fonte de energia para ligar componentes eletrônicos como, por exemplo, um resistor. O padrão USB 2.0 fornece 5 V de tensão e até 500 mA de corrente. O menor valor de uma resistência, em Ohms, que pode ser ligada de modo seguro em uma porta USB 2.0 é
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q8" value="A">A) 0,01</label>
+    <label><input type="radio" name="q8" value="B">B) 2.500</label>
+    <label><input type="radio" name="q8" value="C">C) 10</label>
+    <label><input type="radio" name="q8" value="D">D) 100</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(8)">Concluí</button>
+    <button onclick="proximaQuestao(8)">Próxima questão</button>
+    <button onclick="questaoAnterior(8)">Questão anterior</button>
+    <button onclick="refazerQuestao(8)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 09 -->
+<div class="questao" data-id="9" id="questao-9" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 09</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">Uerj</div>
+  <p>
+   Num detector de mentiras, uma tensão de 6V é aplicada entre os dedos de uma pessoa. Ao responder a uma pergunta, a resistência entre os seus dedos caiu de 400 kΩ para 300 kΩ. Nesse caso, a corrente no detector apresentou variação, em µA, de:
+
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q9" value="A">A) 5</label>
+    <label><input type="radio" name="q9" value="B">B) 10</label>
+    <label><input type="radio" name="q9" value="C">C) 15</label>
+    <label><input type="radio" name="q9" value="D">D) 20</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(9)">Concluí</button>
+    <button onclick="proximaQuestao(9)">Próxima questão</button>
+    <button onclick="questaoAnterior(9)">Questão anterior</button>
+    <button onclick="refazerQuestao(9)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 10 -->
+<div class="questao" data-id="10" id="questao-10" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 10</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">ETEC 2025</div>
+  <p>
+    Plantas carnívoras, como as dioneias, são conhecidas pelo aprisionamento de suas presas. Esse movimento ocorre por um processo denominado tigmonastia, em que, ao serem tocadas, as células sensíveis da planta geram sinais elétricos que são propagados rapidamente e fazem com que a planta se feche.<br>
+    Durante o fechamento das folhas, a resistência elétrica entre dois pontos do caule pode ser obtida por meio da Lei de Ohm, conhecida por U = R ⋅ i, em que a diferença de potencial (U) aplicada nesses pontos gera uma corrente elétrica (i) que depende da resistência elétrica (R) do material.<br>
+    Se uma diferença de potencial de 1 x 10<sup>–1</sup> volt é aplicada entre esses pontos e a corrente elétrica medida é de 2 x 10<sup>–8</sup> ampères, a resistência elétrica, medida em ohm, do caule da planta é
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q10" value="A">A) 5 x 10<sup>–9</sup>.</label>
+    <label><input type="radio" name="q10" value="B">B) 5 x 10<sup>–7</sup>.</label>
+    <label><input type="radio" name="q10" value="C">C) 5 x 10<sup>–1</sup>.</label>
+    <label><input type="radio" name="q10" value="D">D) 5 x 10<sup>6</sup>.</label>
+    <label><input type="radio" name="q10" value="E">E) 5 x 10<sup>8</sup>.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(10)">Concluí</button>
+    <button onclick="proximaQuestao(10)">Próxima questão</button>
+    <button onclick="questaoAnterior(10)">Questão anterior</button>
+    <button onclick="refazerQuestao(10)">Refazer</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 11 -->
+<div class="questao" data-id="11" id="questao-11" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 11</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">UNIRG MEDICINA 2024</div>
+  <p>
+    O desfibrilador é um equipamento que, em caso de parada
+cardiorrespiratória, aplica uma corrente elétrica moderada no
+coração do paciente a fim de estimular o órgão a bombear o
+sangue e voltar ao seu funcionamento normal. A tensão de
+um desfibrilador varia de 30 a 3000 volts.
+Sabendo que a resistência elétrica torácica do corpo humano
+seja da ordem de 50 Ω e considerando a diferença de
+potencial máxima que o desfibrilador pode produzir, o valor
+da corrente elétrica que atravessa o corpo humano é de:
+
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q11" value="A">A) 10 A</label>
+    <label><input type="radio" name="q11" value="B">B) 30 A</label>
+    <label><input type="radio" name="q11" value="C">C) 60 A</label>
+    <label><input type="radio" name="q11" value="D">D) 90 A</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(11)">Concluí</button>
+    <button onclick="proximaQuestao(11)">Próxima questão</button>
+    <button onclick="questaoAnterior(11)">Questão anterior</button>
+    <button onclick="refazerQuestao(11)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 12 -->
+<div class="questao" data-id="12" id="questao-12" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 12</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">UNICENTRO 2019</div>
+  <p>
+  O valor da resistência elétrica do corpo humano pode variar entre, aproximadamente, 100.000Ω, para a pele seca, e cerca de 1.000Ω, para a pele molhada. Dessa forma as intensidades mínima e máxima de corrente elétrica que fica submetido o corpo de uma pessoa, ao entrar em contato com uma tensão de 120V, é
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q12" value="A">A) 1,20A e 12,00A</label>
+    <label><input type="radio" name="q12" value="B">B) 0,12A e 120,00A</label>
+    <label><input type="radio" name="q12" value="C">C) 1,20mA e 120,00mA</label>
+    <label><input type="radio" name="q12" value="D">D) 0,12mA e 120,00mA</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(12)">Concluí</button>
+    <button onclick="proximaQuestao(12)">Próxima questão</button>
+    <button onclick="questaoAnterior(12)">Questão anterior</button>
+    <button onclick="refazerQuestao(12)">Refazer</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 13 -->
+<div class="questao" data-id="13" id="questao-13" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 13</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">Enem PPL</div>
+  <p>
+    O choque elétrico é uma sensação provocada pela passagem de corrente elétrica pelo corpo. As consequências de um choque vão desde um simples susto até a morte. A circulação das cargas elétricas depende da resistência do material. Para o corpo humano, essa resistência varia de 1.000Ω, quando a pele está molhada, até 100.000Ω, quando a pele está seca. Uma pessoa descalça, lavando sua casa com água, molhou os pés e, acidentalmente, pisou em um fio desencapado, sofrendo uma descarga elétrica em uma tensão de 120 V.<br><br>
+    Qual a intensidade máxima de corrente elétrica que passou pelo corpo da pessoa?
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q13" value="A">A) 1,2 mA</label>
+    <label><input type="radio" name="q13" value="B">B) 120 mA</label>
+    <label><input type="radio" name="q13" value="C">C) 8,3 A</label>
+    <label><input type="radio" name="q13" value="D">D) 833 A</label>
+    <label><input type="radio" name="q13" value="E">E) 120 kA</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(13)">Concluí</button>
+    <button onclick="proximaQuestao(13)">Próxima questão</button>
+    <button onclick="questaoAnterior(13)">Questão anterior</button>
+    <button onclick="refazerQuestao(13)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 14 -->
+<div class="questao" data-id="14" id="questao-14" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 14</div>
+    <div class="dificuldade medio">Médio</div>
+  </div>
+  <div class="fonte">ENEM PPL 2022</div>
+  <p>
+    Carregadores elétricos são projetados para fornecerem energia a baterias recarregáveis, como as usadas em aparelhos celulares e máquinas fotográficas. As especificações típicas de um desses dispositivos são:<br><br>
+    Carregador:<br>
+    Entrada AC 100-240 V / 200 mA / 50-60 Hz<br>
+    Saída DC 5,0 V / 1 000 mA<br><br>
+    Bateria recarregável:<br>
+    1,5 V / 4 000 mAh<br><br>
+    Usando o carregador com corrente máxima, o tempo total de recarga dessa bateria totalmente descarregada, em hora, é
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q14" value="A">A) 1/6.</label>
+    <label><input type="radio" name="q14" value="B">B) 5/6.</label>
+    <label><input type="radio" name="q14" value="C">C) 4.</label>
+    <label><input type="radio" name="q14" value="D">D) 6.</label>
+    <label><input type="radio" name="q14" value="E">E) 8.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(14)">Concluí</button>
+    <button onclick="proximaQuestao(14)">Próxima questão</button>
+    <button onclick="questaoAnterior(14)">Questão anterior</button>
+    <button onclick="refazerQuestao(14)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 15 -->
+<div class="questao" data-id="15" id="questao-15" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 15</div>
+    <div class="dificuldade medio">Médio</div>
+  </div>
+  <div class="fonte">ENEM PPL 2017</div>
+  <p>
+    A figura mostra a bateria de um computador portátil, a qual necessita de uma corrente elétrica de 2 A para funcionar corretamente.
+  </p>
+  <div style="text-align:center; margin-bottom: 15px;">
+    <!-- Insira aqui o link da imagem da bateria --> 
+    <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769094193/image-667_yyfyvk.webp" alt="Bateria do computador portátil" style="max-width:100%; height:auto;" />
+  </div>
+  <p>
+    Quando a bateria está completamente carregada, o tempo máximo, em minuto, que esse notebook pode ser usado antes que ela “descarregue” completamente é:
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q15" value="A">A) 24,4.</label>
+    <label><input type="radio" name="q15" value="B">B) 36,7.</label>
+    <label><input type="radio" name="q15" value="C">C) 132.</label>
+    <label><input type="radio" name="q15" value="D">D) 333.</label>
+    <label><input type="radio" name="q15" value="E">E) 528.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(15)">Concluí</button>
+    <button onclick="proximaQuestao(15)">Próxima questão</button>
+    <button onclick="questaoAnterior(15)">Questão anterior</button>
+    <button onclick="refazerQuestao(15)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 16 -->
+<div class="questao" data-id="16" id="questao-16" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 16</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">PUCMG</div>
+  <p>
+    O gráfico representa a curva característica tensão-corrente para um determinado resistor.
+  </p>
+  <div style="text-align:center; margin-bottom: 15px;">
+    <!-- Insira aqui o link da imagem do gráfico da curva tensão-corrente -->
+    <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769094485/f8ab642274b55efffc1a79af68d1c0cc_mercbc.jpg" alt="Gráfico tensão-corrente do resistor" style="max-width:100%; height:auto;" />
+  </div>
+  <p>Em relação ao resistor, é CORRETO afirmar:</p>
+  <div class="alternativas">
+    <label><input type="radio" name="q16" value="A">A) é ôhmico e sua resistência vale 4,5 x 10<sup>2</sup> Ω.</label>
+    <label><input type="radio" name="q16" value="B">B) é ôhmico e sua resistência vale 1,8 x 10<sup>2</sup> Ω.</label>
+    <label><input type="radio" name="q16" value="C">C) é ôhmico e sua resistência vale 2,5 x 10<sup>2</sup> Ω.</label>
+    <label><input type="radio" name="q16" value="D">D) não é ôhmico e sua resistência vale 0,40 Ω.</label>
+    <label><input type="radio" name="q16" value="E">E) não é ôhmico e sua resistência vale 0,25 Ω.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(16)">Concluí</button>
+    <button onclick="proximaQuestao(16)">Próxima questão</button>
+    <button onclick="questaoAnterior(16)">Questão anterior</button>
+    <button onclick="refazerQuestao(16)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 17 -->
+<div class="questao" data-id="17" id="questao-17" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 17</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">PUCRJ</div>
+  <p>
+    O gráfico abaixo apresenta a medida da variação de potencial em função da corrente que passa em um circuito elétrico.
+  </p>
+  <div style="text-align:center; margin-bottom: 15px;">
+    <!-- Insira aqui o link da imagem do gráfico da variação de potencial -->
+    <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769094545/rj_2013_438_fbgxlk.png" alt="Gráfico variação de potencial x corrente" style="max-width:100%; height:auto;" />
+  </div>
+  <p>Podemos dizer que a resistência elétrica deste circuito é de:</p>
+  <div class="alternativas">
+    <label><input type="radio" name="q17" value="A">A) 2,0 mΩ</label>
+    <label><input type="radio" name="q17" value="B">B) 0,2 Ω</label>
+    <label><input type="radio" name="q17" value="C">C) 0,5 Ω</label>
+    <label><input type="radio" name="q17" value="D">D) 2,0 kΩ</label>
+    <label><input type="radio" name="q17" value="E">E) 0,5 kΩ</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(17)">Concluí</button>
+    <button onclick="proximaQuestao(17)">Próxima questão</button>
+    <button onclick="questaoAnterior(17)">Questão anterior</button>
+    <button onclick="refazerQuestao(17)">Refazer</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 18 -->
+<div class="questao" data-id="18" id="questao-18" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 18</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">Unicamp</div>
+  <p>
+    A neurotransmissão no organismo humano pode ter origem química ou elétrica. O entendimento das sinapses elétricas ocorreu só mais recentemente, graças a estudos avançados das propriedades elétricas dos neurônios. As propriedades mecânicas dos neurônios – como a elasticidade – são, por seu turno, importantes para a compreensão do desenvolvimento deles.<br><br>
+    Em um estudo do comportamento elétrico de neurônios, aplica-se uma diferença de potencial elétrico (ddp, da ordem de 10<sup>–3</sup> V) e mede-se a corrente elétrica (da ordem de 10<sup>–12</sup> A) que passa pelo sistema. A partir dos resultados desse experimento, representados no gráfico da figura a seguir, conclui-se que a resistência elétrica do sistema é igual a:
+  </p>
+  <div style="text-align:center; margin-bottom: 15px;">
+    <!-- Insira aqui o link da imagem do gráfico -->
+    <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769094818/download_i8csea.jpg" alt="Gráfico ddp x corrente neurônios" style="max-width:100%; height:auto;" />
+  </div>
+  <div class="alternativas">
+    <label><input type="radio" name="q18" value="A">A) 14 Ω.</label>
+    <label><input type="radio" name="q18" value="B">B) 70 mΩ.</label>
+    <label><input type="radio" name="q18" value="C">C) 70 MΩ.</label>
+    <label><input type="radio" name="q18" value="D">D) 14 GΩ.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(18)">Concluí</button>
+    <button onclick="proximaQuestao(18)">Próxima questão</button>
+    <button onclick="questaoAnterior(18)">Questão anterior</button>
+    <button onclick="refazerQuestao(18)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 19 -->
+<div class="questao" data-id="19" id="questao-19" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 19</div>
+    <div class="dificuldade medio">Médio</div>
+  </div>
+  <div class="fonte">ENEM 2017</div>
+  <p>
+    Dispositivos eletrônicos que utilizam materiais de baixo custo, como polímeros semicondutores, têm sido desenvolvidos para monitorar a concentração de amônia (gás tóxico e incolor) em granjas avícolas. A polianilina é um polímero semicondutor que tem o valor de sua resistência elétrica nominal quadruplicado quando exposta a altas concentrações de amônia. Na ausência de amônia, a polianilina se comporta como um resistor ôhmico e a sua resposta elétrica é mostrada no gráfico.
+  </p>
+  <div style="text-align:center; margin-bottom: 15px;">
+    <!-- Insira aqui o link da imagem do gráfico -->
+    <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769094987/0_6865ec0a73544dfb407f5cb4c03f31d7_165185.jpg.jpeg_dtjls8.webp" alt="Gráfico resistência elétrica da polianilina" style="max-width:100%; height:auto;" />
+  </div>
+  <p>O valor da resistência elétrica da polianilina na presença de altas concentrações de amônia, em ohm, é igual a:</p>
+  <div class="alternativas">
+    <label><input type="radio" name="q19" value="A">A) 0,5 x 10<sup>2</sup></label>
+    <label><input type="radio" name="q19" value="B">B) 0,2 x 10<sup>2</sup></label>
+    <label><input type="radio" name="q19" value="C">C) 2,5 x 10<sup>5</sup></label>
+    <label><input type="radio" name="q19" value="D">D) 5,0 x 10<sup>5</sup></label>
+    <label><input type="radio" name="q19" value="E">E) 2,0 x 10<sup>6</sup></label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(19)">Concluí</button>
+    <button onclick="proximaQuestao(19)">Próxima questão</button>
+    <button onclick="questaoAnterior(19)">Questão anterior</button>
+    <button onclick="refazerQuestao(19)">Refazer</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 20 -->
+<div class="questao" data-id="20" id="questao-20" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 20</div>
+    <div class="dificuldade medio">Médio</div>
+  </div>
+  <div class="fonte">PUCPR</div>
+  <p>
+    Observe o gráfico:
+  </p>
+  <div style="text-align:center; margin-bottom: 15px;">
+    <!-- Insira aqui o link da imagem do gráfico -->
+    <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769095323/images_qzb3rx.png" alt="Gráfico ddp x corrente para R1 e R2" style="max-width:100%; height:auto;" />
+  </div>
+  <p>
+    O comportamento de R1 e R2 não se altera para valores de ddp até 100 V. Ao analisar este gráfico, um aluno concluiu que, para valores abaixo de 100 V:<br>
+    I. A resistência de cada um dos condutores é constante, isto é, eles são ôhmicos.<br>
+    II. O condutor R1 tem resistência elétrica maior que o condutor R2.<br>
+    III. Ao ser aplicada uma ddp de 80 V aos extremos de R2, nele passará uma corrente de 0,8 A.<br><br>
+    Quais as conclusões corretas?
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q20" value="A">A) Apenas I e III.</label>
+    <label><input type="radio" name="q20" value="B">B) Apenas II.</label>
+    <label><input type="radio" name="q20" value="C">C) Apenas II e III.</label>
+    <label><input type="radio" name="q20" value="D">D) Apenas I.</label>
+    <label><input type="radio" name="q20" value="E">E) Todas.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(20)">Concluí</button>
+    <button onclick="proximaQuestao(20)">Próxima questão</button>
+    <button onclick="questaoAnterior(20)">Questão anterior</button>
+    <button onclick="refazerQuestao(20)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 21 -->
+<div class="questao" data-id="21" id="questao-21" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 21</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">ENCCEJA 2020</div>
+  <p>
+    Em um manual de instruções rápidas de um equipamento consta a informação do quadro:<br><br>
+    <strong>ANTES DE LIGAR O PRODUTO, VERIFIQUE SE A TENSÃO DO EQUIPAMENTO É A MESMA DA REDE ELÉTRICA.<br>
+    CASO CONTRÁRIO, ALTERE A CHAVE SELETORA LOCALIZADA ATRÁS DO EQUIPAMENTO.</strong><br><br>
+    Nesse caso, o consumidor deve se certificar de que o equipamento e a rede elétrica estão, simultaneamente, em
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q21" value="A">A) 10 A ou 20 A.</label>
+    <label><input type="radio" name="q21" value="B">B) 50 Hz ou 60 Hz.</label>
+    <label><input type="radio" name="q21" value="C">C) 100 W ou 200 W.</label>
+    <label><input type="radio" name="q21" value="D">D) 110 V ou 220 V.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(21)">Concluí</button>
+    <button onclick="proximaQuestao(21)">Próxima questão</button>
+    <button onclick="questaoAnterior(21)">Questão anterior</button>
+    <button onclick="refazerQuestao(21)">Refazer</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 22 -->
+<div class="questao" data-id="22" id="questao-22" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 22</div>
+    <div class="dificuldade medio">Médio</div>
+  </div>
+  <div class="fonte">Puccamp</div>
+  <p>
+    A distribuição de energia elétrica para residências no Brasil é feita basicamente por redes que utilizam as tensões de 127 V e de 220 V, de modo que os aparelhos eletrodomésticos são projetados para funcionarem sob essas tensões. A tabela mostra a tensão e a intensidade da corrente elétrica que percorre alguns aparelhos elétricos resistivos quando em suas condições normais de funcionamento.
+  </p>
+  <div style="text-align:center; margin-bottom: 15px;">
+    <!-- Insira aqui o link da imagem da tabela -->
+    <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769095985/bf7a484ac77bf16d596d82210eecd78b_flngjc.jpg" alt="Tabela de tensão e corrente dos aparelhos elétricos" style="max-width:100%; height:auto;" />
+  </div>
+  <p>
+    Sendo RC, RL e RF, respectivamente, as resistências elétricas do chuveiro, da lâmpada e do ferro de passar, quando em suas condições normais de funcionamento, é correto afirmar que:
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q22" value="A">A) RF > RL > RC</label>
+    <label><input type="radio" name="q22" value="B">B) RL > RC > RF</label>
+    <label><input type="radio" name="q22" value="C">C) RC > RL > RF</label>
+    <label><input type="radio" name="q22" value="D">D) RC > RF > RL</label>
+    <label><input type="radio" name="q22" value="E">E) RL > RF > RC</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(22)">Concluí</button>
+    <button onclick="proximaQuestao(22)">Próxima questão</button>
+    <button onclick="questaoAnterior(22)">Questão anterior</button>
+    <button onclick="refazerQuestao(22)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 23 -->
+<div class="questao" data-id="23" id="questao-23" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 23</div>
+    <div class="dificuldade medio">Médio</div>
+  </div>
+  <div class="fonte">ENEM 2022</div>
+  <p>
+    A fim de classificar as melhores rotas em um aplicativo de trânsito, um pesquisador propõe um modelo com base em circuitos elétricos. Nesse modelo, a corrente representa o número de carros que passam por um ponto da pista no intervalo de 1 s. A diferença de potencial (d.d.p.) corresponde à quantidade de energia por carro necessária para o deslocamento de 1 m. De forma análoga à lei de Ohm, cada via é classificada pela sua resistência, sendo a de maior resistência a mais congestionada. O aplicativo mostra as rotas em ordem crescente, ou seja, da rota de menor para a de maior resistência.
+  </p>
+  <p>
+    Como teste para o sistema, são utilizadas três possíveis vias para uma viagem de A até B, com os valores de d.d.p. e corrente conforme a tabela.
+  </p>
+  <div style="text-align:center; margin-bottom: 15px;">
+    <!-- Insira aqui o link da imagem da tabela -->
+    <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769095937/image-333_gobe3n.webp" alt="Tabela com d.d.p. e corrente das vias" style="max-width:100%; height:auto;" />
+  </div>
+  <p>
+    Nesse teste, a ordenação das rotas indicadas pelo aplicativo será:
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q23" value="A">A) 1, 2, 3.</label>
+    <label><input type="radio" name="q23" value="B">B) 1, 3, 2.</label>
+    <label><input type="radio" name="q23" value="C">C) 2, 1, 3.</label>
+    <label><input type="radio" name="q23" value="D">D) 3, 1, 2.</label>
+    <label><input type="radio" name="q23" value="E">E) 3, 2, 1.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(23)">Concluí</button>
+    <button onclick="proximaQuestao(23)">Próxima questão</button>
+    <button onclick="questaoAnterior(23)">Questão anterior</button>
+    <button onclick="refazerQuestao(23)">Refazer</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 24 -->
+<div class="questao" data-id="24" id="questao-24" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 24</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">UEA 2023</div>
+  <p>
+    Uma pessoa deseja construir uma lanterna com uma lâmpada de 120 Ω de resistência e pilhas de 1,5 V cada. Para que a lâmpada funcione corretamente, é necessário que por ela passe uma corrente de 50 mA.<br><br>
+    Considerando a lâmpada como um resistor ôhmico, o número de pilhas que a pessoa deve ligar em série com a lâmpada é:
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q24" value="A">A) 8.</label>
+    <label><input type="radio" name="q24" value="B">B) 2.</label>
+    <label><input type="radio" name="q24" value="C">C) 6.</label>
+    <label><input type="radio" name="q24" value="D">D) 4.</label>
+    <label><input type="radio" name="q24" value="E">E) 3.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(24)">Concluí</button>
+    <button onclick="proximaQuestao(24)">Próxima questão</button>
+    <button onclick="questaoAnterior(24)">Questão anterior</button>
+    <button onclick="refazerQuestao(24)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 25 -->
+<div class="questao" data-id="25" id="questao-25" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 25</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">Unicamp</div>
+  <p>
+    Sabemos que correntes elétricas acima de um décimo de Ampère podem provocar paradas cardíacas. Imediatamente após um raio atingir o solo, o potencial elétrico na superfície diminui gradativamente em função da distância ao ponto de impacto, como ilustrado pelas curvas equipotenciais da figura. Sendo a resistência do corpo humano R = 80kΩ, a corrente elétrica que atravessa o corpo da pessoa ilustrada na figura, com os dois pés em contato com o chão, será igual a:
+  </p>
+  <div style="text-align:center; margin-bottom: 15px;">
+    <!-- Insira aqui o link da imagem ilustrativa -->
+    <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769095635/Sabemos-que-correntes-eletricas-acima-de-um-decimo-0_pobfsd.png" alt="Curvas equipotenciais e pessoa em contato com o chão" style="max-width:100%; height:auto;" />
+  </div>
+  <div class="alternativas">
+    <label><input type="radio" name="q25" value="A">A) 0,800 A.</label>
+    <label><input type="radio" name="q25" value="B">B) 1,25 A.</label>
+    <label><input type="radio" name="q25" value="C">C) 10,0 A.</label>
+    <label><input type="radio" name="q25" value="D">D) 11,25 A.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(25)">Concluí</button>
+    <button onclick="proximaQuestao(25)">Próxima questão</button>
+    <button onclick="questaoAnterior(25)">Questão anterior</button>
+    <button onclick="refazerQuestao(25)">Refazer</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 26 -->
+<div class="questao" data-id="26" id="questao-26" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 26</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">UNILAGO 2013</div>
+  <p>
+    Quando, por engano, coloca-se uma lâmpada de 110 V em
+um circuito de 220 V, a lâmpada queima.
+Assinale a alternativa que representa, corretamente, a razão
+de a lâmpada queimar.
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q26" value="A">A) Efeito Peltier: aparece um gradiente de temperatura nos materiais da lâmpada submetidos à tensão elétrica que queimam o filamento da lâmpada.</label>
+    <label><input type="radio" name="q26" value="B">B) Efeito Thomson: o gradiente de temperatura entre o filamento e o bulbo da lâmpada cria uma tensão, que se opõe à tensão imposta pelo sistema, e destrói o filamento da lâmpada.</label>
+    <label><input type="radio" name="q26" value="C">C) Efeito Joule: o calor gerado pela interação da corrente com o filamento aquece o filamento a uma temperatura maior que a do ponto de fusão, e o destrói.</label>
+    <label><input type="radio" name="q26" value="D">D) Efeito Stark: o campo elétrico em excesso cria uma corrente contrária à corrente externa, queimando o filamento.</label>
+    <label><input type="radio" name="q26" value="E">E) Efeito Zeeman: o campo magnético em excesso cria uma corrente magnética contrária à corrente externa, queimando o filamento.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(26)">Concluí</button>
+    <button onclick="proximaQuestao(26)">Próxima questão</button>
+    <button onclick="questaoAnterior(26)">Questão anterior</button>
+    <button onclick="refazerQuestao(26)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 27 -->
+<div class="questao" data-id="27" id="questao-27" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 27</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">Unicamp</div>
+  <p>
+    Drones vêm sendo utilizados por empresas americanas para monitorar o ambiente subaquático. Esses drones podem substituir mergulhadores, sendo capazes de realizar mergulhos de até cinquenta metros de profundidade e operar por até duas horas e meia.<br>
+    Considere um drone que utiliza uma bateria com carga total q = 900 mAh. Se o drone operar por um intervalo de tempo igual a ∆t = 90 min, a corrente média fornecida pela bateria nesse intervalo de tempo será igual a<br><br>
+    Dados: Se necessário, use aceleração da gravidade g = 10 m/s², aproxime π = 3,0 e 1 atm = 10⁵ Pa.
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q27" value="A">A) 10 mA.</label>
+    <label><input type="radio" name="q27" value="B">B) 600 mA.</label>
+    <label><input type="radio" name="q27" value="C">C) 1.350 mA.</label>
+    <label><input type="radio" name="q27" value="D">D) 81.000 mA.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(27)">Concluí</button>
+    <button onclick="proximaQuestao(27)">Próxima questão</button>
+    <button onclick="questaoAnterior(27)">Questão anterior</button>
+    <button onclick="refazerQuestao(27)">Refazer</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 28 -->
+<div class="questao" data-id="28" id="questao-28" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 28</div>
+    <div class="dificuldade dificil">Difícil</div>
+  </div>
+  <div class="fonte">Uerj</div>
+  <p>
+    O gráfico abaixo indica o comportamento da corrente elétrica em função do tempo em um condutor.<br><br>
+    <!-- Substitua pelo link da imagem do gráfico da corrente -->
+    <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1768856932/b731752afe438024d619ab3fc61e89b6_vu85re.jpg" alt="Gráfico de corrente elétrica x tempo" style="max-width:100%; height:auto; margin-bottom:15px;" />
+  </p>
+  <p>
+    A carga elétrica, em coulombs, que passa por uma seção transversal desse condutor em 15 s é igual a:
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q28" value="A">A) 450</label>
+    <label><input type="radio" name="q28" value="B">B) 600</label>
+    <label><input type="radio" name="q28" value="C">C) 750</label>
+    <label><input type="radio" name="q28" value="D">D) 900</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(28)">Concluí</button>
+    <button onclick="proximaQuestao(28)">Próxima questão</button>
+    <button onclick="questaoAnterior(28)">Questão anterior</button>
+    <button onclick="refazerQuestao(28)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 29 -->
+<div class="questao" data-id="29" id="questao-29" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 29</div>
+    <div class="dificuldade dificil">Difícil</div>
+  </div>
+  <div class="fonte">Unicamp</div>
+  <p>
+    Tecnologias móveis como celulares e tablets têm tempo de autonomia limitado pela carga armazenada em suas baterias. O gráfico abaixo apresenta, de forma simplificada, a corrente de recarga de uma célula de bateria de íon de lítio, em função do tempo.<br><br>
+    <!-- Substitua pelo link da imagem do gráfico da corrente de recarga -->
+    <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1768857132/D5F039D896BB1E52081CE144DEB25925_kwm5qb.png" alt="Gráfico da corrente de recarga de bateria" style="max-width:100%; height:auto; margin-bottom:15px;" />
+  </p>
+  <p>
+    Considere uma célula de bateria inicialmente descarregada e que é carregada seguindo essa curva de corrente. A sua carga no final da recarga é de
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q29" value="A">A) 3,3 C.</label>
+    <label><input type="radio" name="q29" value="B">B) 11.880 C.</label>
+    <label><input type="radio" name="q29" value="C">C) 1.200 C.</label>
+    <label><input type="radio" name="q29" value="D">D) 3.300 C.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(29)">Concluí</button>
+    <button onclick="proximaQuestao(29)">Próxima questão</button>
+    <button onclick="questaoAnterior(29)">Questão anterior</button>
+    <button onclick="refazerQuestao(29)">Refazer</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 30 -->
+<div class="questao" data-id="30" id="questao-30" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 30</div>
+    <div class="dificuldade medio">Médio</div>
+  </div>
+  <div class="fonte">UECE 2012</div>
+  <p>
+    Uma diferença de potencial ΔV = VA – VB é aplicada nos terminais A e B de um resistor ôhmico R = 1 Ω. Com base no gráfico de ΔV mostrado ao lado, a curva que melhor representa a corrente elétrica no resistor é:
+  </p>
+  <div style="text-align:center; margin-bottom:15px;">
+    <!-- Insira aqui o link da imagem do gráfico de diferença de potencial -->
+    <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769093690/0_fdf9e6fe8333fec01379ce6df8a64dce_234448.jpg_j0e8gf.jpg" alt="Gráfico da diferença de potencial ΔV" style="max-width:100%; height:auto;"/>
+  </div>
+  <div class="alternativas">
+    <label><input type="radio" name="q30" value="A"> A)
+      <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769093758/uece_2_fase_2_dia_2012_2_20_1_ibsxbm.jpg" alt="Alternativa A" style="max-width:100%; height:auto; margin-top: 5px;" />
+    </label>
+    <label><input type="radio" name="q30" value="B"> B)
+      <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769093818/uece_2_fase_2_dia_2012_2_20_2_cajahw.jpg" alt="Alternativa B" style="max-width:100%; height:auto; margin-top: 5px;" />
+    </label>
+    <label><input type="radio" name="q30" value="C"> C)
+      <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769093884/uece_2_fase_2_dia_2012_2_20_3_nbh7al.jpg" alt="Alternativa C" style="max-width:100%; height:auto; margin-top: 5px;" />
+    </label>
+    <label><input type="radio" name="q30" value="D"> D)
+      <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769093922/uece_2_fase_2_dia_2012_2_20_4_uq4ins.jpg" alt="Alternativa D" style="max-width:100%; height:auto; margin-top: 5px;" />
+    </label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(30)">Concluí</button>
+    <button onclick="proximaQuestao(30)">Próxima questão</button>
+    <button onclick="questaoAnterior(30)">Questão anterior</button>
+    <button onclick="refazerQuestao(30)">Refazer</button>
+  </div>
+</div>
+
+
+  <!-- QUESTÕES 03 a 42 devem ser adicionadas aqui -->
+
+
+  <script>
+  let concluidas = 0;
+const total = 30;
+
+const gabaritos = {
+  1: 'D', 2: 'C', 3: 'D', 4: 'D', 5: 'A', 6: 'C', 7: 'D', 8: 'C', 9: 'A',
+  10: 'D', 11: 'C', 12: 'C', 13: 'B', 14: 'C', 15: 'C', 16: 'C', 17: 'D',
+  18: 'D', 19: 'E', 20: 'A', 21: 'D', 22: 'E', 23: 'A', 24: 'D', 25: 'B',
+  26: 'C', 27: 'B', 28: 'A', 29: 'B', 30: 'C'
+};
+
+const dificuldades = {
+  1: 'facil', 2: 'facil', 3: 'facil', 4: 'facil', 5: 'facil', 6: 'facil',
+  7: 'facil', 8: 'facil', 9: 'facil', 10: 'facil', 11: 'facil', 12: 'facil',
+  13: 'facil', 14: 'facil', 15: 'facil', 16: 'facil', 17: 'facil', 18: 'facil',
+  19: 'facil', 20: 'facil', 21: 'facil', 22: 'facil', 23: 'facil', 24: 'dificil',
+  25: 'facil', 26: 'facil', 27: 'facil', 28: 'dificil', 29: 'dificil', 30: 'medio'
+};
+
+let respostas = {};  // Usaremos para armazenar localmente e no localStorage
+
+function salvarLocalStorage() {
+  localStorage.setItem('respostasListaEletrica', JSON.stringify(respostas));
+}
+
+function carregarLocalStorage() {
+  const dados = localStorage.getItem('respostasListaEletrica');
+  if (dados) {
+    respostas = JSON.parse(dados);
+  } else {
+    respostas = {};
+  }
+}
+
+function atualizar() {
+  document.getElementById('contador').innerText = concluidas;
+  document.getElementById('progress').style.width = (concluidas / total * 100) + '%';
+}
+
+function mostrarModalResultados() {
+  let facilAcertos = 0;
+  let medioAcertos = 0;
+  let dificilAcertos = 0;
+  let erradas = 0;
+
+  for (let id = 1; id <= total; id++) {
+    const resp = respostas[id];
+    if (resp && resp.concluida) {
+      const correta = gabaritos[id];
+      if (resp.resposta === correta) {
+        const dif = dificuldades[id];
+        if (dif === 'facil') facilAcertos++;
+        else if (dif === 'medio') medioAcertos++;
+        else if (dif === 'dificil') dificilAcertos++;
+      } else {
+        erradas++;
+      }
+    }
+  }
+
+  const resultadoElem = document.getElementById('resultado-dificuldades');
+  resultadoElem.innerHTML = `
+    Acertos por dificuldade:<br>
+    <strong>Fáceis:</strong> ${facilAcertos} <br>
+    <strong>Médias:</strong> ${medioAcertos} <br>
+    <strong>Difíceis:</strong> ${dificilAcertos} <br>
+    <strong>Total errado:</strong> ${erradas}
+  `;
+
+  document.getElementById('modal-final').style.display = 'flex';
+
+  confetti({
+    particleCount: 150,
+    spread: 70,
+    origin: { y: 0.6 }
+  });
+}
+
+function fecharModal() {
+  document.getElementById('modal-final').style.display = 'none';
+}
+
+function verificarFinalizacao() {
+  if (concluidas === total) {
+    mostrarModalResultados();
+  }
+}
+
+function concluir(id) {
+  const questao = document.querySelector(`.questao[data-id='${id}']`);
+  const radios = questao.querySelectorAll('input[type="radio"]');
+  let respostaSelecionada = null;
+  radios.forEach(radio => {
+    if (radio.checked) respostaSelecionada = radio.value;
+  });
+  if (!respostaSelecionada) {
+    alert('Por favor, selecione uma alternativa antes de concluir.');
+    return;
+  }
+
+  const correta = gabaritos[id];
+
+  if (!respostas[id]) {
+    concluidas++;
+  }
+  respostas[id] = {
+    resposta: respostaSelecionada,
+    concluida: true
+  };
+
+  salvarLocalStorage();
+  atualizar();
+
+  radios.forEach(radio => {
+    radio.disabled = true;
+    const label = radio.parentElement;
+    if (radio.value === correta) {
+      label.style.backgroundColor = '#55efc4';
+    }
+    if (radio.checked && radio.value !== correta) {
+      label.style.backgroundColor = '#ff7675';
+    }
+  });
+
+  verificarFinalizacao();
+}
+
+function proximaQuestao(idAtual) {
+  const atual = document.getElementById(`questao-${idAtual}`);
+  const proximo = document.getElementById(`questao-${idAtual + 1}`);
+  if (atual) atual.style.display = 'none';
+  if (proximo) proximo.style.display = 'block';
+}
+
+function refazerQuestao(id) {
+  const questao = document.querySelector(`.questao[data-id='${id}']`);
+  const radios = questao.querySelectorAll('input[type="radio"]');
+  radios.forEach(radio => {
+    radio.disabled = false;
+    radio.checked = false;
+    radio.parentElement.style.backgroundColor = '';
+  });
+
+  if (respostas[id] && respostas[id].concluida) {
+    delete respostas[id];
+    concluidas--;
+    salvarLocalStorage();
+    atualizar();
+  }
+}
+
+function questaoAnterior(idAtual) {
+  const atual = document.getElementById(`questao-${idAtual}`);
+  const anterior = document.getElementById(`questao-${idAtual - 1}`);
+  if (atual) atual.style.display = 'none';
+  if (anterior) anterior.style.display = 'block';
+}
+
+const btnTodas = document.getElementById('btn-todas-questoes');
+const listaQuestoes = document.getElementById('lista-questoes');
+
+for (let i = 1; i <= 30; i++) {
+  const numBtn = document.createElement('button');
+  numBtn.textContent = i;
+  numBtn.style.cssText = `
+    margin: 3px; padding: 6px 10px; background: #a29bfe; border: none; border-radius: 4px; 
+    cursor: pointer; font-size: 13px; color: white;
+  `;
+  numBtn.onclick = () => {
+    document.querySelectorAll('.questao').forEach(q => q.style.display = 'none');
+    const questaoEscolhida = document.getElementById(`questao-${i}`);
+    if (questaoEscolhida) questaoEscolhida.style.display = 'block';
+    listaQuestoes.style.display = 'none';
+  };
+  listaQuestoes.appendChild(numBtn);
+}
+
+btnTodas.onclick = () => {
+  listaQuestoes.style.display = (listaQuestoes.style.display === 'none') ? 'block' : 'none';
+}
+
+window.onload = () => {
+  carregarLocalStorage();
+
+  concluidas = 0;
+  const questoes = document.querySelectorAll('.questao');
+  let primeiraAberta = false;
+
+  for (let i = 0; i < questoes.length; i++) {
+    const q = questoes[i];
+    const id = parseInt(q.getAttribute('data-id'));
+    const radios = q.querySelectorAll('input[type="radio"]');
+
+    if (respostas[id] && respostas[id].concluida) {
+      concluidas++;
+      radios.forEach(radio => {
+        radio.disabled = true;
+        radio.checked = (radio.value === respostas[id].resposta);
+        const label = radio.parentElement;
+        label.style.backgroundColor = '';
+        if (radio.value === gabaritos[id]) {
+          label.style.backgroundColor = '#55efc4';
+        }
+        if (radio.checked && radio.value !== gabaritos[id]) {
+          label.style.backgroundColor = '#ff7675';
+        }
+      })
+    } else {
+      radios.forEach(radio => {
+        radio.disabled = false;
+        radio.checked = false;
+        radio.parentElement.style.backgroundColor = '';
+      });
+    }
+
+    if (!primeiraAberta) {
+      q.style.display = 'block';
+      primeiraAberta = true;
+    } else {
+      q.style.display = 'none';
+    }
+  }
+  atualizar();
+  verificarFinalizacao();
+};
+
+</script>
+
+
+</body>
+</html>
+

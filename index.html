@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>Corrente elétrica</title>
+  <title>Primeira Lei de Ohm</title>
   <style>
     body { font-family: Arial, sans-serif; background:#f6f7fb; padding:20px; }
     .header { display:flex; align-items:center; gap:15px; margin-bottom:20px; }
@@ -963,7 +963,7 @@ de a lâmpada queimar.
 
 
   <script>
-  let concluidas = 0;
+ let concluidas = 0;
 const total = 30;
 
 const gabaritos = {
@@ -981,18 +981,22 @@ const dificuldades = {
   25: 'facil', 26: 'facil', 27: 'facil', 28: 'dificil', 29: 'dificil', 30: 'medio'
 };
 
-let respostas = {};  // Usaremos para armazenar localmente e no localStorage
+const localStorageKey = 'lista02Ohm_respostas';
+
+let respostas = {};  // armazenar localmente e no localStorage
 
 function salvarLocalStorage() {
-  localStorage.setItem('respostasListaEletrica', JSON.stringify(respostas));
+  localStorage.setItem(localStorageKey, JSON.stringify(respostas));
 }
 
 function carregarLocalStorage() {
-  const dados = localStorage.getItem('respostasListaEletrica');
-  if (dados) {
-    respostas = JSON.parse(dados);
-  } else {
-    respostas = {};
+  const saved = localStorage.getItem(localStorageKey);
+  if (saved) {
+    try {
+      respostas = JSON.parse(saved) || {};
+    } catch {
+      respostas = {};
+    }
   }
 }
 
@@ -1050,6 +1054,33 @@ function verificarFinalizacao() {
   }
 }
 
+function aplicarEstadoQuestao(id) {
+  const questao = document.querySelector(`.questao[data-id='${id}']`);
+  const radios = questao.querySelectorAll('input[type="radio"]');
+  const resp = respostas[id];
+  const correta = gabaritos[id];
+
+  radios.forEach(radio => {
+    radio.disabled = false;
+    radio.checked = false;
+    radio.parentElement.style.backgroundColor = '';
+  });
+
+  if (resp && resp.concluida) {
+    radios.forEach(radio => {
+      if (radio.value === resp.resposta) radio.checked = true;
+      radio.disabled = true;
+      const label = radio.parentElement;
+      if (radio.value === correta) {
+        label.style.backgroundColor = '#55efc4';
+      }
+      if (radio.checked && radio.value !== correta) {
+        label.style.backgroundColor = '#ff7675';
+      }
+    });
+  }
+}
+
 function concluir(id) {
   const questao = document.querySelector(`.questao[data-id='${id}']`);
   const radios = questao.querySelectorAll('input[type="radio"]');
@@ -1062,9 +1093,7 @@ function concluir(id) {
     return;
   }
 
-  const correta = gabaritos[id];
-
-  if (!respostas[id]) {
+  if (!respostas[id] || !respostas[id].concluida) {
     concluidas++;
   }
   respostas[id] = {
@@ -1073,15 +1102,16 @@ function concluir(id) {
   };
 
   salvarLocalStorage();
+
   atualizar();
 
   radios.forEach(radio => {
     radio.disabled = true;
     const label = radio.parentElement;
-    if (radio.value === correta) {
+    if (radio.value === gabaritos[id]) {
       label.style.backgroundColor = '#55efc4';
     }
-    if (radio.checked && radio.value !== correta) {
+    if (radio.checked && radio.value !== gabaritos[id]) {
       label.style.backgroundColor = '#ff7675';
     }
   });
@@ -1123,7 +1153,7 @@ function questaoAnterior(idAtual) {
 const btnTodas = document.getElementById('btn-todas-questoes');
 const listaQuestoes = document.getElementById('lista-questoes');
 
-for (let i = 1; i <= 30; i++) {
+for (let i = 1; i <= total; i++) {
   const numBtn = document.createElement('button');
   numBtn.textContent = i;
   numBtn.style.cssText = `
@@ -1144,46 +1174,34 @@ btnTodas.onclick = () => {
 }
 
 window.onload = () => {
+  concluidas = 0;
   carregarLocalStorage();
 
-  concluidas = 0;
   const questoes = document.querySelectorAll('.questao');
-  let primeiraAberta = false;
 
-  for (let i = 0; i < questoes.length; i++) {
-    const q = questoes[i];
+  questoes.forEach(q => {
     const id = parseInt(q.getAttribute('data-id'));
-    const radios = q.querySelectorAll('input[type="radio"]');
+    aplicarEstadoQuestao(id);
+    q.style.display = 'none';
+  });
 
+  // Contar quantas concluídas com base no carregado
+  for (let id in respostas) {
     if (respostas[id] && respostas[id].concluida) {
       concluidas++;
-      radios.forEach(radio => {
-        radio.disabled = true;
-        radio.checked = (radio.value === respostas[id].resposta);
-        const label = radio.parentElement;
-        label.style.backgroundColor = '';
-        if (radio.value === gabaritos[id]) {
-          label.style.backgroundColor = '#55efc4';
-        }
-        if (radio.checked && radio.value !== gabaritos[id]) {
-          label.style.backgroundColor = '#ff7675';
-        }
-      })
-    } else {
-      radios.forEach(radio => {
-        radio.disabled = false;
-        radio.checked = false;
-        radio.parentElement.style.backgroundColor = '';
-      });
-    }
-
-    if (!primeiraAberta) {
-      q.style.display = 'block';
-      primeiraAberta = true;
-    } else {
-      q.style.display = 'none';
     }
   }
+
+  // Exibir somente a primeira questão visível (ou a primeira questão se nenhuma tiver sido respondida)
+  let primeiraVisivel = questoes[0];
+  for (let i = 0; i < questoes.length; i++) {
+    if (respostas[questoes[i].getAttribute('data-id')] && respostas[questoes[i].getAttribute('data-id')].concluida) {
+      primeiraVisivel = questoes[i];
+      break;
+    }
+  }
+  primeiraVisivel.style.display = 'block';
+
   atualizar();
   verificarFinalizacao();
 };
@@ -1193,4 +1211,5 @@ window.onload = () => {
 
 </body>
 </html>
+
 
